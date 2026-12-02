@@ -108,22 +108,22 @@ LANGUAGE plpgsql;
 
 --
 -- Testing the median functions
-DROP TABLE IF EXISTS tags_summary.temp_table;
-CREATE TABLE tags_summary.temp_table AS
+DROP TABLE IF EXISTS temp_table;
+CREATE TEMP TABLE temp_table AS
 WITH  vals (k,v) AS (
     VALUES (0,325), (1, -100), (5,50), (3,NULL), (2.7,1153), (2,98)
     )
 SELECT * FROM vals;
 
-DROP TABLE IF EXISTS tags_summary.temp_table2;
-CREATE TABLE tags_summary.temp_table2 AS
+DROP TABLE IF EXISTS temp_table2;
+CREATE TEMP TABLE temp_table2 AS
 WITH  vals (k,v) AS (
     VALUES (0,0), (1, 0), (5,0), (3,0), (2.7,0), (2,0)
     )
 SELECT * FROM vals;
 
-SELECT median(k) FROM tags_summary.temp_table;
-SELECT median(k) FROM tags_summary.temp_table2;
+SELECT median(k) FROM temp_table;
+SELECT median(k) FROM temp_table2;
 
-SELECT weighted_median('tags_summary.temp_table','k','v');
-SELECT weighted_median('tags_summary.temp_table2','k','v');
+SELECT weighted_median('temp_table','k','v');
+SELECT weighted_median('temp_table2','k','v');
